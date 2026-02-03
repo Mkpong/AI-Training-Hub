@@ -4,7 +4,7 @@ import torch.nn as nn
 import torch.optim as optim
 import os
 
-from datasets import build_dataloader
+from datasets import build_dataloader_imagefolder, build_dataloader_torchvision, build_dataloader_url
 from model import build_model
 from trainer import train_one_epoch, evaluate
 from validate import static_validate, runtime_validate
@@ -40,11 +40,11 @@ def save_metadata(
 
 
 def main():
-    cfg = load_config("../config.yaml")
+    cfg = load_config("../config_imagefolder.yaml")
 
     # Config 파일 검증 단계
-    Config = static_validate(cfg)
-    runtime_validate(Config)
+    # Config = static_validate(cfg)
+    # runtime_validate(Config)
 
     print("========================Config Information========================")
     pprint(cfg)
@@ -56,9 +56,23 @@ def main():
         else "cpu"
     )
 
-    # 데이터 셋 전처리 과정
-    train_loader, train_dataset = build_dataloader(cfg, "train")
-    val_loader, _ = build_dataloader(cfg, "val")
+    # 데이터 셋 준비 과정
+    dtype = cfg["dataset"]["type"]
+    if dtype == "imagefolder":
+        train_loader, train_dataset = build_dataloader_imagefolder(cfg, "train")
+        val_loader, val_dataset = build_dataloader_imagefolder(cfg, "val")
+
+    elif dtype == "url":
+        train_loader, train_dataset = build_dataloader_url(cfg, "train")
+        val_loader, val_dataset = build_dataloader_url(cfg, "val")
+        
+
+    elif dtype == "torchvision":
+        train_loader, train_dataset = build_dataloader_torchvision(cfg, "train")
+        val_loader, val_dataset = build_dataloader_torchvision(cfg, "val")
+    
+    print(len(train_dataset))
+    print(len(val_dataset))
 
     # Output 디렉토리 생성
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")

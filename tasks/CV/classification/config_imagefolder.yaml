@@ -12,7 +12,7 @@ dataset:
   type: imagefolder
   train_dir: /home/boan/test/data/cifar10/train
   val_dir: /home/boan/test/data/cifar10/val
-  num_classes: 100
+  num_classes: 10
   image_size: 224
 
 training:

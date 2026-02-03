@@ -1,0 +1,25 @@
+# config.yaml
+
+experiment:
+  name: test
+  output_dir: ../outputs
+
+model:
+  name: efficientnet_b2
+  pretrained: false
+
+dataset:
+  type: torchvision
+  name: CIFAR10
+  root_dir: /home/boan/test/data/torchvision
+  num_classes: 10
+  image_size: 224
+
+training:
+  epochs: 1
+  batch_size: 64
+  learning_rate: 0.0003
+
+system:
+  device: cuda
+  seed: 42
